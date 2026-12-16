@@ -10,6 +10,7 @@
     "exportPdf": "Export PDF",
     "generatingPdf": "Generating...",
     "exportAI": "Export for AI",
+    "openYtics": "Build your own dashboard in Ytics",
     "aiCopied": "Copied!",
     "copyAll": "Copy all",
     "aiSkillTip": "Prefer interactive analysis? Install the ChessAnalytics skill for Claude.",

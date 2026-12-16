@@ -40,6 +40,15 @@ function LangSwitcher() {
   );
 }
 
+// Opens the ChessAnalytics template in Ytics, bound to this player via the
+// template's `username` parameter (Ytics fetches /games/{username} on open).
+const YTICS_TEMPLATE = `${typeof window !== 'undefined' ? window.location.origin : 'https://chessanalytics.online'}${process.env.PUBLIC_URL}/Ytics/ChessAnalytics.ytics`;
+function yticsUrl(username) {
+  const q = new URLSearchParams({ open: YTICS_TEMPLATE, mode: 'view' });
+  if (username) q.set('username', username.toLowerCase().trim());
+  return `https://ytics.online/?${q.toString()}`;
+}
+
 export default function Header({ currentElo, gamesCount, username, onUsernameSubmit, mainTimeClass, currentEloByMode, maxEloByMode, onExportAI, onExportPDF, pdfLoading, pdfProgress, fullHistory, onToggleHistory, theme, onThemeChange }) {
   const { t } = useTranslation();
   const modeColor = mainTimeClass ? `var(--color-${mainTimeClass})` : 'var(--color-accent-blue)';
@@ -122,6 +131,18 @@ export default function Header({ currentElo, gamesCount, username, onUsernameSub
         >
           <Heart size={12} fill="currentColor" />
           <span className="patreon-label">Patreon</span>
+        </a>
+
+        {/* Open in Ytics (custom dashboard) */}
+        <a
+          className="pdf-export-btn ytics-btn"
+          href={yticsUrl(username)}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={t('header.openYtics')}
+        >
+          <img src={`${process.env.PUBLIC_URL}/Ytics/logo192.png`} alt="" width={15} height={15} />
+          <span className="ytics-label">Ytics</span>
         </a>
 
         {/* AI Export button */}

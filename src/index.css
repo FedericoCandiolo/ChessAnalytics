@@ -409,6 +409,11 @@ input[type="date"].filter-select::-webkit-calendar-picker-indicator {
   color: var(--color-text-primary);
   border-color: var(--color-text-secondary);
 }
+.ytics-btn { gap: 0.35rem; text-decoration: none; font-size: 0.7rem; font-weight: 600; }
+.ytics-btn img { display: block; }
+@media (max-width: 768px) {
+  .ytics-label { display: none; }
+}
 .pdf-export-btn:disabled {
   cursor: not-allowed;
   opacity: 0.7;
