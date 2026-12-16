@@ -2,7 +2,8 @@ import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ECO_DB, ECO_FAMILIES, FAMILY_LETTER, INITIAL_FILTERS, RESULT_COLORS, getOpeningDisplay } from '../constants';
 
-const DRAW_TYPES = ['agreed', 'repetition', 'stalemate', '50rule', 'insufficient', 'time_vs_insufficient'];
+// Chess.com result codes that mean a draw. '50rule' / 'time_vs_insufficient' kept as legacy/alternate spellings.
+const DRAW_TYPES = ['agreed', 'repetition', 'stalemate', 'insufficient', '50move', 'timevsinsufficient', '50rule', 'time_vs_insufficient'];
 
 // ── Pure helpers ─────────────────────────────────────────────────────────────
 function parseTimeControl(tc) {
